@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ariana Soares - Maquiadora Profissional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .price-box {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+        
+        .nav-active {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 50%, #4b5563 100%);
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-black via-gray-900 to-black shadow-2xl sticky top-0 z-50 backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <!-- Logo/Icon -->
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center shadow-lg">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">Ariana Soares</h1>
+                        <p class="text-red-400 text-sm font-medium">Maquiadora Profissional</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-2">
+                    <button onclick="showSection('home')" class="nav-btn px-6 py-3 rounded-full transition-all duration-300 hover:bg-red-600 hover:shadow-lg transform hover:scale-105 font-medium" id="nav-home">Início</button>
+                    <button onclick="showSection('prices')" class="nav-btn px-6 py-3 rounded-full transition-all duration-300 hover:bg-red-600 hover:shadow-lg transform hover:scale-105 font-medium" id="nav-prices">Serviços</button>
+                </nav>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white p-2 rounded-lg hover:bg-gray-800 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-6 space-y-3 border-t border-gray-700 pt-4">
+                <button onclick="showSection('home')" class="block w-full text-left px-4 py-3 rounded-lg hover:bg-red-600 transition-colors font-medium">Início</button>
+                <button onclick="showSection('prices')" class="block w-full text-left px-4 py-3 rounded-lg hover:bg-red-600 transition-colors font-medium">Serviços</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home-section" class="section-content">
+        <!-- Hero Section -->
+        <div class="relative hero-bg py-32 overflow-hidden">
+            <!-- Decorative elements -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 w-32 h-32 bg-red-500 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-20 right-10 w-40 h-40 bg-red-600 rounded-full blur-3xl"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gray-600 rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Animated title -->
+                    <h2 class="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-gray-200 to-red-300 bg-clip-text text-transparent leading-tight">
+                        Maquiadora
+                        <span class="block text-red-400">Profissional</span>
+                    </h2>
+                    
+                    <!-- Subtitle with icon -->
+                    <div class="flex items-center justify-center space-x-3 mb-8">
+                        <div class="w-8 h-1 bg-red-500 rounded"></div>
+                        <p class="text-2xl text-gray-300 font-light">Realçando sua beleza única há 7 anos</p>
+                        <div class="w-8 h-1 bg-red-500 rounded"></div>
+                    </div>
+                    
+                    <!-- Features -->
+                    <div class="flex flex-wrap justify-center gap-6 mb-12 text-gray-300">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-red-400">✨</span>
+                            <span>Visagismo Profissional</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-red-400">💄</span>
+                            <span>Produtos Premium</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-red-400">⭐</span>
+                            <span>7 Anos de Experiência</span>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex justify-center">
+                        <button onclick="showSection('prices')" class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-12 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                            Ver Nossos Serviços
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="py-20 bg-gradient-to-b from-gray-900 to-black relative">
+            <!-- Decorative background -->
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-10 right-20 w-64 h-64 bg-red-500 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 left-20 w-48 h-48 bg-gray-600 rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-6xl mx-auto">
+                    <!-- Section Title -->
+                    <div class="text-center mb-16">
+                        <h3 class="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-red-300 bg-clip-text text-transparent">Quem Sou Eu</h3>
+                        <div class="w-24 h-1 bg-gradient-to-r from-red-500 to-red-700 mx-auto rounded-full"></div>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <!-- Image Section -->
+                        <div class="text-center lg:order-1">
+                            <div class="relative inline-block">
+                                <!-- Decorative rings -->
+                                <div class="absolute inset-0 w-80 h-80 border-2 border-red-500 rounded-full animate-pulse opacity-30"></div>
+                                <div class="absolute inset-4 w-72 h-72 border border-gray-600 rounded-full"></div>
+                                
+                                <!-- Main image placeholder -->
+                                <div class="relative w-80 h-80 mx-auto bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900 rounded-full flex items-center justify-center shadow-2xl">
+                                    <div class="text-center">
+                                        <svg class="w-24 h-24 text-red-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                        </svg>
+                                        <p class="text-gray-400 text-sm px-4">Foto da Ariana será inserida aqui</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Content Section -->
+                        <div class="space-y-8 lg:order-2">
+                            
+                            <div class="space-y-6">
+                                <p class="text-xl leading-relaxed text-gray-200 font-light">
+                                    Me chamo <span class="text-red-400 font-semibold">Ariana</span>, trabalho há <span class="text-red-400 font-semibold">7 anos</span> na área da maquiagem, por amor. Meu trabalho é realçar a beleza única de cada cliente através do visagismo e mostrar através do espelho o quanto vocês são especiais e lindas.
+                                </p>
+                                <p class="text-xl leading-relaxed text-gray-200 font-light">
+                                    Já fiz várias especializações para trazer o melhor possível para minhas clientes.
+                                </p>
+                            </div>
+                            
+                            <!-- Stats -->
+                            <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-700">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-red-400 mb-2">7+</div>
+                                    <div class="text-gray-400 text-sm">Anos de Experiência</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-red-400 mb-2">500+</div>
+                                    <div class="text-gray-400 text-sm">Clientes Satisfeitas</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-red-400 mb-2">100%</div>
+                                    <div class="text-gray-400 text-sm">Dedicação</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices Section -->
+    <section id="prices-section" class="section-content hidden">
+        <!-- Services Overview -->
+        <div id="services-overview" class="py-16 bg-black">
+            <div class="container mx-auto px-4">
+                <h3 class="text-4xl font-bold text-center mb-4 text-white">Nossos Serviços</h3>
+                <p class="text-center text-gray-400 mb-12">Clique em qualquer serviço para ver detalhes e galeria de fotos</p>
+                
+                <!-- Main Services -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto mb-12">
+                    <!-- Maquiagem Express -->
+                    <div onclick="showServiceDetail('express')" class="bg-gray-900 p-6 rounded-lg shadow-lg cursor-pointer hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                        <h4 class="text-2xl font-bold mb-4 text-white">Maquiagem Express</h4>
+                        <p class="text-gray-300 mb-4">
+                            Técnica rápida, com produtos de alta qualidade, indicada para eventos corporativos...
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="price-box text-white px-4 py-2 rounded-lg inline-block font-bold text-xl">
+                                R$ 120
+                            </div>
+                            <span class="text-red-400 text-sm">Clique para ver mais →</span>
+                        </div>
+                    </div>
+
+                    <!-- Maquiagem Social -->
+                    <div onclick="showServiceDetail('social')" class="bg-gray-900 p-6 rounded-lg shadow-lg cursor-pointer hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                        <h4 class="text-2xl font-bold mb-4 text-white">Maquiagem Social</h4>
+                        <p class="text-gray-300 mb-4">
+                            Maquiagem com acabamento perfeito, produtos de qualidade, harmonização e visagismo...
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="price-box text-white px-4 py-2 rounded-lg inline-block font-bold text-xl">
+                                R$ 150
+                            </div>
+                            <span class="text-red-400 text-sm">Clique para ver mais →</span>
+                        </div>
+                    </div>
+
+                    <!-- Maquiagem Social + Escova -->
+                    <div onclick="showServiceDetail('social-escova')" class="bg-gray-900 p-6 rounded-lg shadow-lg cursor-pointer hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                        <h4 class="text-2xl font-bold mb-4 text-white">Maquiagem Social + Escova</h4>
+                        <p class="text-gray-300 mb-4">
+                            Maquiagem completa com escova modeladora e babyliss para um visual perfeito...
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="price-box text-white px-4 py-2 rounded-lg inline-block font-bold text-xl">
+                                R$ 260
+                            </div>
+                            <span class="text-red-400 text-sm">Clique para ver mais →</span>
+                        </div>
+                    </div>
+
+                    <!-- Maquiagem Blindada -->
+                    <div onclick="showServiceDetail('blindada')" class="bg-gray-900 p-6 rounded-lg shadow-lg cursor-pointer hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                        <h4 class="text-2xl font-bold mb-4 text-white">Maquiagem Blindada</h4>
+                        <p class="text-gray-300 mb-4">
+                            Maquiagem blindada com durabilidade incrível, resiste à água, atrito e lágrimas...
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <div class="price-box text-white px-4 py-2 rounded-lg inline-block font-bold text-xl">
+                                R$ 180
+                            </div>
+                            <span class="text-red-400 text-sm">Clique para ver mais →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hair Services -->
+                <div class="bg-gray-800 p-8 rounded-lg max-w-4xl mx-auto mb-8">
+                    <h4 class="text-2xl font-bold mb-6 text-white text-center">Produção Capilar à Parte</h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div onclick="showServiceDetail('escova-lisa')" class="text-center bg-gray-700 p-4 rounded-lg cursor-pointer hover:bg-gray-600 transition-all">
+                            <h5 class="text-xl font-semibold mb-2 text-white">Escova Lisa</h5>
+                            <div class="price-box text-white px-4 py-2 rounded-lg inline-block font-bold text-lg mb-2">
+                                R$ 90
+                            </div>
+                            <p class="text-red-400 text-sm">Clique para ver mais →</p>
+                        </div>
+                        <div onclick="showServiceDetail('escova-babyliss')" class="text-center bg-gray-700 p-4 rounded-lg cursor-pointer hover:bg-gray-600 transition-all">
+                            <h5 class="text-xl font-semibold mb-2 text-white">Escova + Babyliss</h5>
+                            <div class="price-box text-white px-4 py-2 rounded-lg inline-block font-bold text-lg mb-2">
+                                R$ 120
+                            </div>
+                            <p class="text-red-400 text-sm">Clique para ver mais →</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- General Information -->
+                <div class="bg-gray-900 p-8 rounded-lg max-w-4xl mx-auto mb-8">
+                    <h4 class="text-2xl font-bold mb-6 text-white">Informações Gerais</h4>
+                    <ul class="space-y-3 text-white">
+                        <li>• Todas as maquiagens incluem cílios postiços</li>
+                        <li>• O deslocamento consultar taxa p/ sua região</li>
+                        <li>• Estarei à sua disposição para responder qualquer dúvida que surgir</li>
+                        <li>• E prontamente disposta para auxiliar você na busca da maquiagem perfeita para seu evento</li>
+                        <li>• Tenho as melhores formas de pagamento e você pode conferir abaixo</li>
+                        <li>• Você irá se surpreender com um mimo surpresa, que fará você arrasar no seu evento inteiro</li>
+                    </ul>
+                </div>
+
+                <!-- Payment Information -->
+                <div class="bg-red-600 p-8 rounded-lg max-w-4xl mx-auto mb-8">
+                    <h4 class="text-2xl font-bold mb-6 text-white text-center">Formas de Pagamento</h4>
+                    <p class="text-white text-center text-lg">
+                        Podendo ser pago via PIX, transferência, boleto, cartão de crédito ou débito (podendo ser parcelado o valor total, com acréscimo de taxas).
+                    </p>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="bg-gray-900 p-8 rounded-lg max-w-4xl mx-auto text-center">
+                    <h4 class="text-2xl font-bold mb-6 text-white">Contatos</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-center space-x-3">
+                            <span class="text-red-500 text-xl">📱</span>
+                            <span class="text-white text-lg">Instagram: @arianasoaresmakeup</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-3">
+                            <span class="text-red-500 text-xl">📞</span>
+                            <span class="text-white text-lg">WhatsApp: (41) 99870-1797</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Detail Views -->
+        <div id="service-detail" class="hidden py-16 bg-black">
+            <div class="container mx-auto px-4">
+                <!-- Back Button -->
+                <button onclick="backToServices()" class="mb-8 flex items-center space-x-2 text-red-400 hover:text-red-300 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span>Voltar aos Serviços</span>
+                </button>
+
+                <!-- Service Content -->
+                <div id="service-content" class="max-w-6xl mx-auto">
+                    <!-- Content will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script>
+        // Service data
+        const serviceData = {
+            'express': {
+                title: 'Maquiagem Express',
+                price: 'R$ 120',
+                description: 'Técnica rápida, com produtos de alta qualidade, indicada para eventos corporativos, inclui pele completa, batom e cílios postiços.',
+                details: [
+                    'Duração: 45 minutos',
+                    'Inclui: Base, corretivo, pó, blush, batom e cílios postiços',
+                    'Ideal para: Eventos corporativos, reuniões, apresentações',
+                    'Produtos: Linha profissional de alta qualidade'
+                ]
+            },
+            'social': {
+                title: 'Maquiagem Social',
+                price: 'R$ 150',
+                description: 'Maquiagem com acabamento perfeito, produtos de qualidade, harmonização e visagismo (ou seja, uma maquiagem que combina com seu tipo de rosto.) Além da sua alta durabilidade.',
+                details: [
+                    'Duração: 1h30min',
+                    'Inclui: Maquiagem completa com visagismo personalizado',
+                    'Ideal para: Festas, jantares, eventos sociais',
+                    'Diferencial: Harmonização facial e alta durabilidade'
+                ]
+            },
+            'social-escova': {
+                title: 'Maquiagem Social + Escova com Babyliss',
+                price: 'R$ 260',
+                description: 'Maquiagem com acabamento perfeito, produtos de qualidade, harmonização e visagismo (ou seja, uma maquiagem que combina com seu tipo de rosto.) Além da sua alta durabilidade. Escova modeladora com cachos ou ondas de uma forma que não irá danificar seu cabelo e vai durar até o fim do evento.',
+                details: [
+                    'Duração: 2h30min',
+                    'Inclui: Maquiagem completa + penteado profissional',
+                    'Escova: Modeladora com cachos ou ondas',
+                    'Ideal para: Casamentos, formaturas, eventos especiais',
+                    'Garantia: Visual perfeito até o fim do evento'
+                ]
+            },
+            'blindada': {
+                title: 'Maquiagem Blindada',
+                price: 'R$ 180',
+                description: 'Maquiagem blindada, possui uma durabilidade incrível, resiste à água, atrito e lágrimas. Tem um acabamento perfeito e produtos de alta qualidade. Indicado para formandas, mãe de noiva, mãe de noivo e noiva civil.',
+                details: [
+                    'Duração: 2h',
+                    'Resistência: Água, suor, lágrimas e atrito',
+                    'Ideal para: Formandas, mães de noiva/noivo, noiva civil',
+                    'Durabilidade: Até 12 horas perfeita',
+                    'Produtos: Linha blindada profissional'
+                ]
+            },
+            'escova-lisa': {
+                title: 'Escova Lisa',
+                price: 'R$ 90',
+                description: 'Escova profissional para cabelos lisos e sedosos, com produtos que protegem e nutrem os fios.',
+                details: [
+                    'Duração: 1h',
+                    'Inclui: Lavagem, tratamento e escova',
+                    'Ideal para: Cabelos lisos e sedosos',
+                    'Produtos: Linha profissional de proteção térmica'
+                ]
+            },
+            'escova-babyliss': {
+                title: 'Escova + Babyliss',
+                price: 'R$ 120',
+                description: 'Escova profissional com modelagem babyliss para cachos e ondas naturais e duradouros.',
+                details: [
+                    'Duração: 1h30min',
+                    'Inclui: Lavagem, tratamento, escova e babyliss',
+                    'Ideal para: Cachos e ondas naturais',
+                    'Durabilidade: Até o fim do evento',
+                    'Produtos: Linha profissional com proteção térmica'
+                ]
+            }
+        };
+
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName + '-section');
+            targetSection.classList.remove('hidden');
+            targetSection.classList.add('fade-in');
+            
+            // Reset to services overview if showing prices
+            if (sectionName === 'prices') {
+                document.getElementById('services-overview').classList.remove('hidden');
+                document.getElementById('service-detail').classList.add('hidden');
+            }
+            
+            // Update navigation
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('nav-active');
+            });
+            
+            document.getElementById('nav-' + sectionName).classList.add('nav-active');
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function showServiceDetail(serviceId) {
+            const service = serviceData[serviceId];
+            if (!service) return;
+
+            // Hide services overview and show detail
+            document.getElementById('services-overview').classList.add('hidden');
+            document.getElementById('service-detail').classList.remove('hidden');
+
+            // Generate gallery images
+            const galleryImages = Array.from({length: 8}, (_, i) => 
+                `<div class="aspect-square bg-gradient-to-br ${i % 2 === 0 ? 'from-red-500 to-red-700' : 'from-gray-600 to-gray-800'} rounded-lg flex items-center justify-center">
+                    <span class="text-white text-sm text-center px-2">Foto ${i + 1} - ${service.title}</span>
+                </div>`
+            ).join('');
+
+            // Update content
+            document.getElementById('service-content').innerHTML = `
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Service Info -->
+                    <div>
+                        <h2 class="text-4xl font-bold mb-4 text-white">${service.title}</h2>
+                        <div class="price-box text-white px-6 py-3 rounded-lg inline-block font-bold text-2xl mb-6">
+                            ${service.price}
+                        </div>
+                        
+                        <p class="text-gray-300 text-lg mb-8 leading-relaxed">${service.description}</p>
+                        
+                        <div class="bg-gray-900 p-6 rounded-lg mb-8">
+                            <h3 class="text-xl font-bold mb-4 text-white">Detalhes do Serviço</h3>
+                            <ul class="space-y-3">
+                                ${service.details.map(detail => `<li class="text-gray-300 flex items-start space-x-2">
+                                    <span class="text-red-400 mt-1">•</span>
+                                    <span>${detail}</span>
+                                </li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-red-600 p-6 rounded-lg text-center">
+                            <h3 class="text-xl font-bold mb-2 text-white">Agende seu horário!</h3>
+                            <p class="text-white mb-4">Entre em contato para mais informações</p>
+                            <div class="space-y-2">
+                                <p class="text-white">📱 Instagram: @arianasoaresmakeup</p>
+                                <p class="text-white">📞 WhatsApp: (41) 99870-1797</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 text-white">Galeria - ${service.title}</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            ${galleryImages}
+                        </div>
+                        <p class="text-gray-400 text-center mt-4 text-sm">Fotos reais dos trabalhos serão inseridas aqui</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function backToServices() {
+            document.getElementById('service-detail').classList.add('hidden');
+            document.getElementById('services-overview').classList.remove('hidden');
+        }
+        
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        // Initialize with home section active
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9902eb7ec66fcace',t:'MTc2MDczNjg2NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
